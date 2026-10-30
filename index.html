@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StockWise Clickable Prototype</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:"DejaVu Sans",Verdana,Arial,sans-serif;background:#f4f7f9;color:#20394c;min-height:100vh;display:flex}
+.side{width:225px;flex:none;background:#173a52;color:#fff;padding:24px 14px;min-height:100vh}
+.side h1{margin:0 0 0 10px;font-size:24px}
+.side .s{font-size:13px;color:#b9c9d6;margin:12px 10px 34px}
+.nav{display:block;width:100%;text-align:left;background:none;border:0;padding:13px 16px;font:inherit;font-size:15px;color:#e8eef3;border-radius:6px;margin-bottom:8px;cursor:pointer}
+.nav:hover{background:#21506d}.nav.on{background:#2a6987}
+.main{flex:1;padding:34px 40px 60px 32px;max-width:1100px}
+h2{margin:0;font-size:28px}
+.sub{color:#6b7c88;font-size:14px;margin:12px 0 26px 2px}
+.card{background:#fff;border:2px solid #e1e8ee;border-radius:12px;padding:18px 20px;margin-bottom:18px}
+.card h3{margin:0 0 16px;font-size:17px}
+.row{display:flex;gap:22px;flex-wrap:wrap}
+.f{flex:1;min-width:170px}
+.f label{display:block;font-weight:bold;color:#6b7c88;font-size:13px;margin-bottom:8px}
+.f input,.f select{width:100%;border:2px solid #e1e8ee;background:#fbfcfd;border-radius:8px;padding:10px;font:inherit;font-size:14px;color:#20394c}
+.req{color:#b3422f}
+.stats{display:flex;gap:18px;flex-wrap:wrap}
+.stat{flex:1;min-width:150px}.stat b{display:block;font-size:30px;margin-top:8px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;color:#6b7c88;font-size:12.5px;padding:8px;border-bottom:2px solid #e1e8ee}
+td{padding:10px 8px;border-bottom:1px solid #eef2f5}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+.b{padding:11px 15px;border-radius:8px;font:inherit;font-weight:bold;font-size:14px;cursor:pointer;border:2px solid #2a7da3;background:#2a7da3;color:#fff}
+.b.ol{background:#eaf3f7;color:#2a7da3;border-color:#d3e3ee}
+.b.red{background:#fff;color:#b3422f;border-color:#e9c4bc}
+.b:disabled{background:#9fc0d1;border-color:#9fc0d1;cursor:default}
+.msg{border-radius:8px;padding:14px 16px;font-size:14px;margin:16px 0;border:2px solid}
+.info{background:#e9f3f9;border-color:#d3e3ee}
+.warn{background:#fff4e2;border-color:#f3dcb2}
+.err{background:#fde9e7;border-color:#f3c9c2}
+.ok{background:#e7f5ec;border-color:#c7e6d2}
+.tag{display:inline-block;border-radius:5px;padding:2px 8px;font-size:12px;font-weight:bold;margin-left:6px;vertical-align:middle}
+.ai{background:#fff4d6;color:#8a6400}.rule{background:#e3eef5;color:#2a5f7d}
+.big{font-size:34px;font-weight:bold;margin:8px 0}
+.spin{width:28px;height:28px;border-radius:50%;border:4px solid #cfe0ea;border-top-color:#2a7da3;animation:r 0.9s linear infinite;flex:none}
+@keyframes r{to{transform:rotate(360deg)}}
+.bar{height:10px;background:#dbe7ef;border-radius:5px;margin:16px 0 8px;overflow:hidden}.bar div{height:10px;width:0;background:#2a7da3;transition:width 1.6s linear}
+.steps{font-size:13px;color:#4f6577;line-height:1.9}
+.range{position:relative;height:14px;background:#eef2f5;border-radius:7px;margin:14px 0 6px}
+.range .band{position:absolute;left:30%;width:40%;top:0;bottom:0;background:#f5d98f;border-radius:7px}
+.range .pt{position:absolute;left:50%;top:-4px;width:4px;height:22px;background:#20394c}
+.small{font-size:12.5px;color:#6b7c88}
+.foot{font-size:12px;color:#6b7c88;margin-top:30px}
+.hide{display:none}
+.journey{font-size:12.5px;color:#4f6577;background:#fff;border:1px dashed #c9d6df;border-radius:8px;padding:10px 12px;margin-bottom:22px}
+@media (max-width:760px){body{display:block}.side{width:auto;min-height:0;padding:14px}.side .s{margin-bottom:10px}.navs{display:flex;flex-wrap:wrap;gap:4px}.nav{width:auto;padding:8px 10px;font-size:13px;margin:0}.main{padding:20px 16px}}
+</style>
+</head>
+<body>
+<nav class="side">
+  <h1>StockWise</h1><div class="s">ERPNext extension</div>
+  <div class="navs">
+    <button class="nav" data-go="overview">Overview</button>
+    <button class="nav" data-go="item">Item Reorder</button>
+    <button class="nav" data-go="run">Forecast Run</button>
+    <button class="nav" data-go="review">Review Suggestion</button>
+    <button class="nav" data-go="request">Material Request</button>
+  </div>
+</nav>
+<main class="main">
+  <div class="journey">Prototype journey: Overview &rarr; Item Reorder &rarr; Check Forecast &rarr; Run Forecast &rarr; Review Suggestion &rarr; Approve draft &rarr; Material Request. Failure paths: on Forecast Run use "Simulate AI failure" or "Simulate insufficient data".</div>
+
+  <!-- Stock Planning Overview -->
+  <section id="v-overview">
+    <h2>Stock Planning Overview</h2><div class="sub">New screen &bull; summary of items, suggestions and review queue</div>
+    <div class="stats">
+      <div class="card stat">Items in planning<b>126</b></div>
+      <div class="card stat">Forecast suggestions<span class="tag ai">AI-generated</span><b>18</b></div>
+      <div class="card stat">Needs review<b>4</b></div>
+    </div>
+    <div class="card"><h3>Suggested actions</h3>
+      <table><tr><th>Item</th><th>Warehouse</th><th>Projected qty <span class="tag rule">Rule-based</span></th><th>Forecast (14 days) <span class="tag ai">AI</span></th><th></th></tr>
+        <tr><td>Notebook A5</td><td>Main Warehouse</td><td>42</td><td>86 (68-104)</td><td><button class="b ol" data-go="item">Open</button></td></tr>
+        <tr><td>Blue Pen</td><td>Main Warehouse</td><td>310</td><td>240 (210-270)</td><td><button class="b ol" data-go="item">Open</button></td></tr>
+        <tr><td>A4 Paper Ream</td><td>Store 2</td><td>15</td><td>No forecast - not enough data</td><td><button class="b ol" data-go="item">Open</button></td></tr>
+      </table>
+      <div class="msg info">AI suggestions are never approved automatically. A manager reviews each one.</div>
+    </div>
+  </section>
+
+  <!-- Item Reorder -->
+  <section id="v-item" class="hide">
+    <h2>Item Reorder</h2><div class="sub">Modified screen &bull; existing fixed rules plus a Check Forecast action</div>
+    <div class="card"><h3>Item details</h3>
+      <div class="row">
+        <div class="f"><label>Item code <span class="req">*</span></label><input value="ITEM-NOTE-A5 (Notebook A5)"></div>
+        <div class="f"><label>Warehouse <span class="req">*</span></label><select><option>Main Warehouse</option><option>Store 2</option></select></div>
+        <div class="f"><label>Projected quantity <span class="tag rule">Rule-based</span></label><input value="42" readonly></div>
+      </div>
+      <div class="row" style="margin-top:16px">
+        <div class="f"><label>Reorder level <span class="req">*</span></label><input value="50"></div>
+        <div class="f"><label>Reorder quantity <span class="req">*</span></label><input value="60"></div>
+        <div class="f"><label>Supplier lead time (days, optional)</label><input value="7"></div>
+      </div>
+      <div class="btns"><button class="b" data-go="run">Check Forecast</button><button class="b ol" id="saveRules">Save ordinary rules</button></div>
+      <div class="msg info hide" id="savedMsg">Reorder rules saved (sample). The existing ERPNext rule-based reordering is unchanged.</div>
+      <div class="msg warn">Rule-based check: projected quantity 42 is below reorder level 50.</div>
+    </div>
+  </section>
+
+  <!-- Forecast Run -->
+  <section id="v-run" class="hide">
+    <h2 id="runTitle">Forecast Run</h2><div class="sub">New screen &bull; sample demand prediction</div>
+    <div class="card"><h3>Forecast settings</h3>
+      <div class="row">
+        <div class="f"><label>Item <span class="req">*</span></label><input value="Notebook A5"></div>
+        <div class="f"><label>Forecast horizon <span class="req">*</span></label><select id="horizon"><option>7 days</option><option selected>14 days</option><option>30 days</option></select></div>
+        <div class="f"><label>Available history</label><input value="12 months" readonly></div>
+      </div>
+      <div id="runReady" class="msg info">Run Forecast to estimate demand; no purchase is made automatically.</div>
+      <div id="runProc" class="hide">
+        <div class="msg info" style="display:flex;align-items:center;gap:14px"><div class="spin"></div><div><b>Processing...</b> Preparing stock history and running the forecast model <span class="tag ai">AI-generated result pending</span></div></div>
+        <div class="bar"><div id="barFill"></div></div>
+        <div class="steps">&#10003; Permission and input checks passed (rule-based)<br>&#10003; Daily history built: 352 usable days (rule-based quality check)<br>&#9675; Forecast model running - timeout after 2 seconds returns to existing reorder rules</div>
+      </div>
+      <div id="runEmpty" class="msg warn hide"><b>Not enough data for an AI estimate.</b> Fewer than 90 usable days of stock history were found for this item and warehouse. Use the existing reorder level and quantity instead.</div>
+      <div id="runFail" class="msg err hide"><b>AI unavailable.</b> The forecast service did not respond. No suggestion was saved. ERPNext fixed-rule stock planning can continue.</div>
+      <div class="btns" id="runBtns">
+        <button class="b" id="runBtn">Run Forecast</button>
+        <button class="b ol" id="simEmpty">Simulate insufficient data</button>
+        <button class="b ol" id="simFail">Simulate AI failure</button>
+        <button class="b ol hide" id="cancelBtn">Cancel and use existing rules</button>
+        <button class="b hide" id="useRules" data-go="item">Use existing rules</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Review Suggestion -->
+  <section id="v-review" class="hide">
+    <h2>Review Suggestion</h2><div class="sub">New screen &bull; human approval required</div>
+    <div class="card"><h3>Demand prediction <span class="tag ai">AI-generated</span></h3>
+      <div class="big">86 units</div>
+      <div>80% prediction interval: <b>68-104 units</b> over the next <span id="hzTxt">14 days</span></div>
+      <div class="range"><div class="band"></div><div class="pt"></div></div>
+      <div class="small">Model version: GB-regression v1.2 &bull; Projected quantity 42 <span class="tag rule">Rule-based</span></div>
+    </div>
+    <div class="card"><h3>Review proposed quantity</h3>
+      <div class="row">
+        <div class="f"><label>Approved quantity <span class="req">*</span></label><input id="qty" type="number" value="65" min="1"></div>
+        <div class="f"><label>Reason (optional)</label><input id="reason" value="Promotion expected next week"></div>
+      </div>
+      <div class="msg warn">Data gaps detected. Confidence is lower than usual, so this forecast needs human review.</div>
+      <div id="qtyErr" class="msg err hide">Quantity must be a whole number above 0 - ERPNext rule check failed.</div>
+      <div class="btns">
+        <button class="b" id="approve">Approve draft</button>
+        <button class="b ol" id="editBtn">Edit quantity</button>
+        <button class="b ol" id="regen">Regenerate</button>
+        <button class="b red" id="reject">Reject suggestion</button>
+      </div>
+      <div id="rejMsg" class="msg info hide">Suggestion rejected. Feedback saved; no Material Request draft was created.</div>
+      <div class="row" style="margin-top:14px;align-items:center"><span class="small">Was this forecast useful?</span> <button class="b ol" id="fbYes">Yes</button><button class="b ol" id="fbNo">No</button><span class="small hide" id="fbMsg">Thanks - feedback stored for monitoring.</span></div>
+    </div>
+  </section>
+
+  <!-- Material Request -->
+  <section id="v-request" class="hide">
+    <h2>Material Request</h2><div class="sub">Modified screen &bull; draft only after approval and ERPNext checks</div>
+    <div class="card"><h3>Draft Material Request</h3>
+      <div class="msg ok">Draft prepared locally. No real ERPNext record was changed.</div>
+      <table>
+        <tr><td>Item code</td><td>ITEM-NOTE-A5</td></tr>
+        <tr><td>Warehouse</td><td>Main Warehouse</td></tr>
+        <tr><td>Approved quantity</td><td><span id="mrQty">65</span> units</td></tr>
+        <tr><td>Source</td><td>Manager-approved AI suggestion <span class="tag ai">AI-assisted</span></td></tr>
+        <tr><td>Status</td><td>Draft</td></tr>
+      </table>
+      <div class="btns"><button class="b" data-go="overview">Return to overview</button></div>
+    </div>
+  </section>
+
+  <div class="foot">Illustrative prototype &bull; sample values only &bull; not connected to live ERPNext &bull; CSE325 Assignment 02, StockWise</div>
+</main>
+<script>
+var views=['overview','item','run','review','request'];
+function go(v){
+  views.forEach(function(x){document.getElementById('v-'+x).classList.toggle('hide',x!==v)});
+  document.querySelectorAll('.nav').forEach(function(n){n.classList.toggle('on',n.dataset.go===v)});
+  if(v==='run')resetRun();
+  try{history.replaceState(null,'','#'+v)}catch(e){}
+  window.scrollTo(0,0);
+}
+document.addEventListener('click',function(e){var t=e.target.closest('[data-go]');if(t)go(t.dataset.go)});
+var timer=null;
+function show(id,on){document.getElementById(id).classList.toggle('hide',!on)}
+function resetRun(){
+  clearTimeout(timer);
+  document.getElementById('runTitle').textContent='Forecast Run';
+  ['runProc','runEmpty','runFail','cancelBtn','useRules'].forEach(function(i){show(i,false)});
+  ['runReady','runBtn','simEmpty','simFail'].forEach(function(i){show(i,true)});
+  document.getElementById('runBtn').disabled=false;
+  document.getElementById('barFill').style.width='0';
+}
+document.getElementById('runBtn').onclick=function(){
+  document.getElementById('runTitle').textContent='Forecast Run - processing';
+  show('runReady',false);show('runProc',true);show('simEmpty',false);show('simFail',false);show('cancelBtn',true);
+  this.disabled=true;
+  setTimeout(function(){document.getElementById('barFill').style.width='100%'},30);
+  document.getElementById('hzTxt').textContent=document.getElementById('horizon').value;
+  timer=setTimeout(function(){go('review')},1800);
+};
+document.getElementById('cancelBtn').onclick=function(){go('item')};
+document.getElementById('simEmpty').onclick=function(){
+  document.getElementById('runTitle').textContent='Forecast Run - insufficient data';
+  show('runReady',false);show('runEmpty',true);['runBtn','simEmpty','simFail'].forEach(function(i){show(i,false)});show('useRules',true);
+};
+document.getElementById('simFail').onclick=function(){
+  document.getElementById('runTitle').textContent='Forecast Run - AI unavailable';
+  show('runReady',false);show('runFail',true);['runBtn','simEmpty','simFail'].forEach(function(i){show(i,false)});show('useRules',true);
+};
+document.getElementById('saveRules').onclick=function(){show('savedMsg',true)};
+document.getElementById('editBtn').onclick=function(){var q=document.getElementById('qty');q.focus();q.select()};
+document.getElementById('regen').onclick=function(){go('run');document.getElementById('runBtn').click()};
+document.getElementById('approve').onclick=function(){
+  var v=document.getElementById('qty').value;
+  if(!/^\d+$/.test(v)||+v<1){show('qtyErr',true);return}
+  show('qtyErr',false);document.getElementById('mrQty').textContent=v;go('request');
+};
+document.getElementById('reject').onclick=function(){show('rejMsg',true)};
+document.getElementById('fbYes').onclick=document.getElementById('fbNo').onclick=function(){show('fbMsg',true)};
+var h=(location.hash||'').slice(1);go(views.indexOf(h)>=0?h:'overview');
+</script>
+</body>
+</html>
