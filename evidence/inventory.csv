@@ -1,0 +1,5 @@
+method,stockouts,held,excess,orders,changes,lost
+Fixed,70,89.01,25.31,124,0,702
+Average,198,23.01,0.0,1435,1986,1178
+SES,179,25.25,0.89,1222,1870,1112
+Boost,179,20.98,0.0,1420,1967,1107

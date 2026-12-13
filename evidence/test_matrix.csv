@@ -1,0 +1,40 @@
+﻿TC and type,Req,Purpose/input,Expected,Observed,Status
+01 UT,FR01,Parse 14 days,Return 14,14,Pass
+02 UT,FR01,Omit days,Name missing field,Missing days,Pass
+03 UT,FR01,Send x for days,Reject type,Expected whole units from 1 to 10000,Pass
+04 UT,FR06,"Try 0, 1, 10000, 10001",Only middle two pass,"[1, 10000]",Pass
+05 UT,FR01,Script + 500 letters,Reject input,Expected whole units from 1 to 10000,Pass
+06 UT,FR07,10 calls at level 10,20 each,"[20, 20, 20, 20, 20, 20, 20, 20, 20, 20]",Pass
+07 IT,FR06,Predict −9,Log and use fixed 56,"('Invalid output', None, 56, True)",Pass
+08 IT,FR07,Disable then accept,Fixed draft 56,"('AI disabled', None, 56, True)",Pass
+09 UT,FR04,Mock 90 days,"50, score .65, version and time","(50, 'mock', 0.65, True)",Pass
+10 IT,FR04,Swap mock to local,GB version logged,GB-,Pass
+11 UT,FR07,Empty response,"Malformed, fixed 56","('Malformed output', None, 56, True)",Pass
+12 IT,FR05,Score .65,"AI pending, no draft","(0.65, 'AI-generated', True)",Pass
+13 IT,FR07,Score .55,Fixed pending,"('Low confidence', None, 56, True)",Pass
+14 IT,FR07,250 ms vs 40 ms,"Timeout, fixed 56","('Timeout', None, 56, True)",Pass
+15 ST,FR05,"SK01, 30 days, accept",AI then draft,"MR-1, 111 units",Pass
+16 IT,FR04,Save mock SK01,50 and linked metadata,"('SK01', 'Main', 50.0, 0.65, 'mock', True)",Pass
+17 IT,FR04,Read log 1,"Time and fields, no secret labels","(1, True, True, False)",Pass
+18 IT,FR05,Accept and edit,46 and 33 with user and time,"[('Accept', 46, 'manager-01'), ('Edit', 33, 'manager-01')]",Pass
+19 IT,FR02,Compare planning rows,Unchanged,True,Pass
+20 FI,FR07,Disconnect provider,Notice and fixed 56,"('AI unavailable', None, 56, True)",Pass
+21 FI,NFR01,Delay 250 ms,Return before delay,"('Timeout', None, 56, True)",Pass
+22 FI,FR03,"Bypass form, omit days","Logged, no result","('Invalid input', None)",Pass
+23 FI,FR06,Negative prediction,Block and review fixed,"('Invalid output', None, 56, True)",Pass
+24 FI,FR02,Add customer field,Block before adapter,"('Invalid input', None)",Pass
+25 FI,FR07,Raise PermissionError,"Hide reason, fixed 56","('AI unavailable', None, 56, True)",Pass
+26 AI,FR04,Repeat 30 days ×10,One prediction,"(10, 1, 0)",Pass
+27 AI,FR01,030 vs 30,Zero change,"(2, 1, 0)",Pass
+28 AI,AI01,"89, 90, 540 days","Fixed, AI, AI","['Insufficient history', 'AI-generated', 'AI-generated']",Pass
+29 AI,FR05,Score exactly .60,AI pending,"(0.6, 'AI-generated', True)",Pass
+30 AI,AI01,"SK25, 42 days","No estimate, fixed","('Insufficient history', None, 56, True)",Pass
+31 NF,NFR01,100 local calls,≥95 within 2 s,"(100, 1, 0)",Pass
+32 NF,NFR01,"10 calls, 5 workers","10 IDs, zero errors","(10, 1, 0)",Pass
+33 NF,FR02,Scan source and history,Zero credentials,Source [] only,Blocked
+34 NF,FR02,Viewer logs and override,Two logged denials,"[403, 403, 2]",Pass
+35 ST,FR04,Inspect AI and fixed,Distinct labels,AI score .62 and fixed label,Pass
+36 ST,FR07,Disconnect on screen,"Notice, return to rules","AI unavailable, returned to Item",Pass
+37 ST,FR05,All four actions,"Two drafts, four decisions","Accept, Edit 47, Reject, Regenerate",Pass
+38 IT,NFR03,Seed 325 comparison,Equal case keys,15984,Pass
+39 IT,NFR03,Retrain twice,Same metric CSV,True,Pass

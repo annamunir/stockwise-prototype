@@ -1,0 +1,22 @@
+﻿# StockWise • Assignment 03
+- [x] Extract brief and review rubric, 39 cases, A1 targets, A2 mapping
+- [x] Q1a setup, pins, repository and contribution limits
+- [x] Q1b adapter, validation, fallback and rules
+- [x] Q1c five screens, eleven entities, trace and settings
+- [x] Q2a standards and lint
+- [x] Q2b five quality findings and refactor
+- [x] Q2c AI prompts and output decisions
+- [x] Q3a TC01–39 plan
+- [x] Q3b execution, coverage, defect retests
+- [x] Q3c injected faults
+- [x] Q3d consistency and boundaries
+- [x] Q4a data and split
+- [x] Q4b performance and inventory metrics
+- [x] Q4c five errors
+- [x] Q4d decision
+- [x] Q5a trace, impact and estimates
+- [x] Q5b risks and A4 plan
+- [x] Q6 viva and contribution limitations
+- [x] Report, references, appendices and handoff
+- [ ] Manual only: group number, GitHub, student statements, hours, pilot, integrity review and CMS
+Final local run: 38 pytest passes, 4 browser passes, 38 of 39 rubric cases passed with TC-33 blocked for history. See Submission_Checklist.md. Resume report generation in work/report.py only before personal edits. Export in Word.

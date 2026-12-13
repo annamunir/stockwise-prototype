@@ -1,0 +1,16 @@
+﻿erDiagram
+ ITEM ||--o{ ITEM_REORDER : configures
+ WAREHOUSE ||--o{ ITEM_REORDER : scopes
+ ITEM ||--o{ BIN : stocked
+ WAREHOUSE ||--o{ BIN : stores
+ ITEM ||--o{ STOCK_LEDGER_ENTRY : issues
+ WAREHOUSE ||--o{ STOCK_LEDGER_ENTRY : records
+ ITEM ||--o{ FORECAST_RESULT : identifies
+ WAREHOUSE ||--o{ FORECAST_RESULT : scopes
+ MODEL_VERSION ||--o{ FORECAST_RESULT : identifies
+ FORECAST_RESULT o|--o{ FORECAST_RUN_LOG : traces
+ FORECAST_RESULT o|--o{ FORECAST_FEEDBACK : receives
+ FORECAST_FEEDBACK o|--o| MATERIAL_REQUEST : approves
+ MATERIAL_REQUEST ||--|{ MATERIAL_REQUEST_ITEM : contains
+ ITEM ||--o{ MATERIAL_REQUEST_ITEM : requests
+ WAREHOUSE ||--o{ MATERIAL_REQUEST_ITEM : receives

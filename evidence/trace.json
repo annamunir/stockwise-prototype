@@ -1,0 +1,237 @@
+{
+  "forecast_run_log": [
+    {
+      "id": 1,
+      "forecast_id": 1,
+      "status": "AI-generated",
+      "duration_ms": 288.949,
+      "detail": "{\"item\": \"SK01\", \"wh\": \"Main\", \"days\": 30, \"records\": 540, \"qty\": 111, \"prediction\": 114.18923193900629, \"low\": 80.00412837936761, \"high\": 148.37433549864497, \"confidence\": 0.6220831384364223, \"version\": \"GB-fe0b62850e\", \"trained\": \"2026-12-13T15:58:25.012093+00:00\", \"metrics\": {\"7\": {\"Average\": 2.723048011042573, \"SES\": 2.400901291112452, \"Boost\": 2.273660003427353}, \"14\": {\"Average\": 3.686345531274169, \"SES\": 3.559481331023029, \"Boost\": 2.656651651651109}, \"30\": {\"Average\": 6.107679166335641, \"SES\": 5.673830476037261, \"Boost\": 3.185157840263671}}, \"latency\": 166.85490000236314}",
+      "started": "2026-12-13 16:01:21"
+    },
+    {
+      "id": 2,
+      "forecast_id": 2,
+      "status": "AI-generated",
+      "duration_ms": 29.788,
+      "detail": "{\"item\": \"SK02\", \"wh\": \"North\", \"days\": 30, \"records\": 540, \"qty\": 160, \"prediction\": 165.84074008792686, \"low\": 124.6990609833685, \"high\": 206.98241919248522, \"confidence\": 0.6656952949215951, \"version\": \"GB-fe0b62850e\", \"trained\": \"2026-12-13T15:58:25.012093+00:00\", \"metrics\": {\"7\": {\"Average\": 2.723048011042573, \"SES\": 2.400901291112452, \"Boost\": 2.273660003427353}, \"14\": {\"Average\": 3.686345531274169, \"SES\": 3.559481331023029, \"Boost\": 2.656651651651109}, \"30\": {\"Average\": 6.107679166335641, \"SES\": 5.673830476037261, \"Boost\": 3.185157840263671}}, \"latency\": 9.435400002985261}",
+      "started": "2026-12-13 16:01:23"
+    },
+    {
+      "id": 3,
+      "forecast_id": 3,
+      "status": "AI-generated",
+      "duration_ms": 43.748,
+      "detail": "{\"item\": \"SK03\", \"wh\": \"Main\", \"days\": 30, \"records\": 540, \"qty\": 222, \"prediction\": 229.10034056352646, \"low\": 180.7844944502416, \"high\": 277.4161866768113, \"confidence\": 0.7011872653169221, \"version\": \"GB-fe0b62850e\", \"trained\": \"2026-12-13T15:58:25.012093+00:00\", \"metrics\": {\"7\": {\"Average\": 2.723048011042573, \"SES\": 2.400901291112452, \"Boost\": 2.273660003427353}, \"14\": {\"Average\": 3.686345531274169, \"SES\": 3.559481331023029, \"Boost\": 2.656651651651109}, \"30\": {\"Average\": 6.107679166335641, \"SES\": 5.673830476037261, \"Boost\": 3.185157840263671}}, \"latency\": 8.027699994272552}",
+      "started": "2026-12-13 16:01:25"
+    },
+    {
+      "id": 4,
+      "forecast_id": 4,
+      "status": "AI-generated",
+      "duration_ms": 16.605,
+      "detail": "{\"item\": \"SK03\", \"wh\": \"Main\", \"days\": 30, \"records\": 540, \"qty\": 222, \"prediction\": 229.10034056352646, \"low\": 180.7844944502416, \"high\": 277.4161866768113, \"confidence\": 0.7011872653169221, \"version\": \"GB-fe0b62850e\", \"trained\": \"2026-12-13T15:58:25.012093+00:00\", \"metrics\": {\"7\": {\"Average\": 2.723048011042573, \"SES\": 2.400901291112452, \"Boost\": 2.273660003427353}, \"14\": {\"Average\": 3.686345531274169, \"SES\": 3.559481331023029, \"Boost\": 2.656651651651109}, \"30\": {\"Average\": 6.107679166335641, \"SES\": 5.673830476037261, \"Boost\": 3.185157840263671}}, \"latency\": 3.559699995093979}",
+      "started": "2026-12-13 16:01:26"
+    },
+    {
+      "id": 5,
+      "forecast_id": 5,
+      "status": "AI-generated",
+      "duration_ms": 29.706,
+      "detail": "{\"item\": \"SK03\", \"wh\": \"Main\", \"days\": 7, \"records\": 540, \"qty\": 47, \"prediction\": 54.39718402742688, \"low\": 37.474495284632496, \"high\": 71.31987277022127, \"confidence\": 0.6095430600061079, \"version\": \"GB-fe0b62850e\", \"trained\": \"2026-12-13T15:58:25.012093+00:00\", \"metrics\": {\"7\": {\"Average\": 2.723048011042573, \"SES\": 2.400901291112452, \"Boost\": 2.273660003427353}, \"14\": {\"Average\": 3.686345531274169, \"SES\": 3.559481331023029, \"Boost\": 2.656651651651109}, \"30\": {\"Average\": 6.107679166335641, \"SES\": 5.673830476037261, \"Boost\": 3.185157840263671}}, \"latency\": 8.944999994128011}",
+      "started": "2026-12-13 16:01:27"
+    },
+    {
+      "id": 6,
+      "forecast_id": 6,
+      "status": "Insufficient history",
+      "duration_ms": 7.962,
+      "detail": "{\"item\": \"SK25\", \"wh\": \"Main\", \"days\": 30, \"records\": 0, \"qty\": 56, \"prediction\": null, \"low\": null, \"high\": null, \"confidence\": null, \"version\": \"Fixed\"}",
+      "started": "2026-12-13 16:01:27"
+    },
+    {
+      "id": 7,
+      "forecast_id": 7,
+      "status": "AI unavailable",
+      "duration_ms": 17.053,
+      "detail": "{\"item\": \"SK01\", \"wh\": \"Main\", \"days\": 30, \"records\": 540, \"qty\": 56, \"prediction\": null, \"low\": null, \"high\": null, \"confidence\": null, \"version\": \"Fixed\"}",
+      "started": "2026-12-13 16:01:28"
+    }
+  ],
+  "forecast_result": [
+    {
+      "id": 1,
+      "item": "SK01",
+      "wh": "Main",
+      "days": 30,
+      "version": "GB-fe0b62850e",
+      "prediction": 114.18923193900629,
+      "low": 80.00412837936761,
+      "high": 148.37433549864497,
+      "confidence": 0.6220831384364223,
+      "quality": "AI-generated",
+      "qty": 111,
+      "projected": 12,
+      "created": "2026-12-13 16:01:21"
+    },
+    {
+      "id": 2,
+      "item": "SK02",
+      "wh": "North",
+      "days": 30,
+      "version": "GB-fe0b62850e",
+      "prediction": 165.84074008792686,
+      "low": 124.6990609833685,
+      "high": 206.98241919248522,
+      "confidence": 0.6656952949215951,
+      "quality": "AI-generated",
+      "qty": 160,
+      "projected": 18,
+      "created": "2026-12-13 16:01:23"
+    },
+    {
+      "id": 3,
+      "item": "SK03",
+      "wh": "Main",
+      "days": 30,
+      "version": "GB-fe0b62850e",
+      "prediction": 229.10034056352646,
+      "low": 180.7844944502416,
+      "high": 277.4161866768113,
+      "confidence": 0.7011872653169221,
+      "quality": "AI-generated",
+      "qty": 222,
+      "projected": 24,
+      "created": "2026-12-13 16:01:25"
+    },
+    {
+      "id": 4,
+      "item": "SK03",
+      "wh": "Main",
+      "days": 30,
+      "version": "GB-fe0b62850e",
+      "prediction": 229.10034056352646,
+      "low": 180.7844944502416,
+      "high": 277.4161866768113,
+      "confidence": 0.7011872653169221,
+      "quality": "AI-generated",
+      "qty": 222,
+      "projected": 24,
+      "created": "2026-12-13 16:01:26"
+    },
+    {
+      "id": 5,
+      "item": "SK03",
+      "wh": "Main",
+      "days": 7,
+      "version": "GB-fe0b62850e",
+      "prediction": 54.39718402742688,
+      "low": 37.474495284632496,
+      "high": 71.31987277022127,
+      "confidence": 0.6095430600061079,
+      "quality": "AI-generated",
+      "qty": 47,
+      "projected": 24,
+      "created": "2026-12-13 16:01:27"
+    },
+    {
+      "id": 6,
+      "item": "SK25",
+      "wh": "Main",
+      "days": 30,
+      "version": "Fixed",
+      "prediction": null,
+      "low": null,
+      "high": null,
+      "confidence": null,
+      "quality": "Insufficient history",
+      "qty": 56,
+      "projected": 12,
+      "created": "2026-12-13 16:01:27"
+    },
+    {
+      "id": 7,
+      "item": "SK01",
+      "wh": "Main",
+      "days": 30,
+      "version": "Fixed",
+      "prediction": null,
+      "low": null,
+      "high": null,
+      "confidence": null,
+      "quality": "AI unavailable",
+      "qty": 56,
+      "projected": 12,
+      "created": "2026-12-13 16:01:28"
+    }
+  ],
+  "forecast_feedback": [
+    {
+      "id": 1,
+      "forecast_id": 1,
+      "user_id": "manager-01",
+      "decision": "Accept",
+      "approved_qty": 111,
+      "reason": "",
+      "request_id": 1,
+      "created": "2026-12-13 16:01:21"
+    },
+    {
+      "id": 2,
+      "forecast_id": 2,
+      "user_id": "manager-01",
+      "decision": "Edit",
+      "approved_qty": 47,
+      "reason": "",
+      "request_id": 2,
+      "created": "2026-12-13 16:01:23"
+    },
+    {
+      "id": 3,
+      "forecast_id": 3,
+      "user_id": "manager-01",
+      "decision": "Reject",
+      "approved_qty": null,
+      "reason": "",
+      "request_id": null,
+      "created": "2026-12-13 16:01:25"
+    },
+    {
+      "id": 4,
+      "forecast_id": 4,
+      "user_id": "manager-01",
+      "decision": "Regenerate",
+      "approved_qty": null,
+      "reason": "",
+      "request_id": null,
+      "created": "2026-12-13 16:01:26"
+    }
+  ],
+  "material_request": [
+    {
+      "id": 1,
+      "created": "2026-12-13 16:01:21",
+      "status": "Draft",
+      "kind": "Purchase"
+    },
+    {
+      "id": 2,
+      "created": "2026-12-13 16:01:23",
+      "status": "Draft",
+      "kind": "Purchase"
+    }
+  ],
+  "material_request_item": [
+    {
+      "parent": 1,
+      "item": "SK01",
+      "wh": "Main",
+      "qty": 111
+    },
+    {
+      "parent": 2,
+      "item": "SK02",
+      "wh": "North",
+      "qty": 47
+    }
+  ]
+}

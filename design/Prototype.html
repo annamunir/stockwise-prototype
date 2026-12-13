@@ -1,0 +1,8 @@
+﻿<!doctype html><html lang="en"><meta charset="utf-8"><title>StockWise | Recorded walkthrough</title>
+<style>body{font:16px Arial;background:#112541;color:white;margin:22px auto;width:min(95%,1280px)}button{padding:10px;border:0;border-radius:6px;margin:4px;cursor:pointer}button[aria-pressed=true]{background:#a8d7ff}img{width:100%;margin-top:12px}a{color:#a8d7ff}</style>
+<h2>StockWise · Recorded walkthrough</h2><p>These are captured states. <a href="http://127.0.0.1:5000/">Open the local Flask prototype</a> for real forecasts and editable decisions.</p><nav></nav><img alt="StockWise application" id="screen">
+<script>
+const states={overview:"1 Planning",item:"2 Item Reorder",run:"3 Forecast Run",review:"4 Review",draft:"5 Accepted draft",empty:"Short history",failure:"Provider failure"};
+for(const [key,label] of Object.entries(states)){let b=document.createElement("button");b.textContent=label;b.onclick=()=>{document.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));document.getElementById("screen").src="../evidence/"+key+".png"};document.querySelector("nav").append(b)}
+document.querySelector("button").click();
+</script></html>

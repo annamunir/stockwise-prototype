@@ -1,0 +1,39 @@
+﻿UT|FR01|Parse 14 days|Return 14
+UT|FR01|Omit days|Name missing field
+UT|FR01|Send x for days|Reject type
+UT|FR06|Try 0, 1, 10000, 10001|Only middle two pass
+UT|FR01|Script + 500 letters|Reject input
+UT|FR07|10 calls at level 10|20 each
+IT|FR06|Predict −9|Log and use fixed 56
+IT|FR07|Disable then accept|Fixed draft 56
+UT|FR04|Mock 90 days|50, score .65, version and time
+IT|FR04|Swap mock to local|GB version logged
+UT|FR07|Empty response|Malformed, fixed 56
+IT|FR05|Score .65|AI pending, no draft
+IT|FR07|Score .55|Fixed pending
+IT|FR07|250 ms vs 40 ms|Timeout, fixed 56
+ST|FR05|SK01, 30 days, accept|AI then draft
+IT|FR04|Save mock SK01|50 and linked metadata
+IT|FR04|Read log 1|Time and fields, no secret labels
+IT|FR05|Accept and edit|46 and 33 with user and time
+IT|FR02|Compare planning rows|Unchanged
+FI|FR07|Disconnect provider|Notice and fixed 56
+FI|NFR01|Delay 250 ms|Return before delay
+FI|FR03|Bypass form, omit days|Logged, no result
+FI|FR06|Negative prediction|Block and review fixed
+FI|FR02|Add customer field|Block before adapter
+FI|FR07|Raise PermissionError|Hide reason, fixed 56
+AI|FR04|Repeat 30 days ×10|One prediction
+AI|FR01|030 vs 30|Zero change
+AI|AI01|89, 90, 540 days|Fixed, AI, AI
+AI|FR05|Score exactly .60|AI pending
+AI|AI01|SK25, 42 days|No estimate, fixed
+NF|NFR01|100 local calls|≥95 within 2 s
+NF|NFR01|10 calls, 5 workers|10 IDs, zero errors
+NF|FR02|Scan source and history|Zero credentials
+NF|FR02|Viewer logs and override|Two logged denials
+ST|FR04|Inspect AI and fixed|Distinct labels
+ST|FR07|Disconnect on screen|Notice, return to rules
+ST|FR05|All four actions|Two drafts, four decisions
+IT|NFR03|Seed 325 comparison|Equal case keys
+IT|NFR03|Retrain twice|Same metric CSV

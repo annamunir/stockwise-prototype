@@ -1,0 +1,48 @@
+﻿Complete SCD Assignment 3 end-to-end using the three assignment PDFs in this workspace as the source of truth.
+
+Read all three PDFs, including diagrams, mockups, requirements, evaluation criteria and marking rubric. Create PROGRESS.md to track every subquestion.
+
+Project: StockWise — AI-Augmented Stock Replenishment for ERPNext.
+
+IMPLEMENTATION:
+- Build a lightweight working ERPNext simulation using Python, Flask, SQLite, scikit-learn and HTML/CSS/JS.
+- Use the existing .venv and pin dependencies.
+- Preserve Assignment 1's gradient-boosted regression, 7/14/30-day forecasts, 90-day minimum history, 80% prediction interval, traditional fallback and mandatory human approval.
+- Follow Assignment 2's architecture, database entities and five UI mockups.
+- Implement modular AI adapter, validation, business rules, permissions, timeout, fallback, logging, accept/edit/reject and draft Material Request creation.
+- Keep the UI clean, professional and functional.
+
+TESTING AND EVALUATION:
+- Generate reproducible synthetic inventory data if real data is unavailable.
+- Follow Assignment 1's evaluation plan and acceptance criteria.
+- Compare AI against traditional and statistical baselines using chronological splits and identical test cases.
+- Measure actual MAE, MASE, interval coverage, latency, resource usage and inventory simulation results.
+- Analyze five actual forecast errors.
+- Execute Assignment 3's applicable test cases, failure injection, coverage and linting.
+- Document genuine defects, fixes, retests, refactoring and code quality.
+- Save actual logs, results, graphs and application screenshots in evidence/.
+
+REPORT:
+Generate Assignment_03_StockWise.docx and PDF answering every Assignment 3 question (Q1–Q6), including updated traceability, estimates, risks, references and appendices.
+
+Use easy, natural student-level English. Match the previous assignments' formatting, cover page, student details, headers and footers. Follow the exact formatting requirements in Assignment 3.
+
+DELIVERABLES:
+- Working source code
+- requirements.txt
+- README.md with Windows setup and run commands
+- Dataset, training and evaluation scripts
+- Automated tests
+- evidence/
+- DOCX and PDF report
+- Viva_Preparation.md
+- Submission_Checklist.md
+- PROGRESS.md
+- Required design/prototype files
+
+RULES:
+Work autonomously. Actually execute the implementation, tests and evaluation before writing the report. Never fabricate results, screenshots, defects, commits, contributions or student working hours. Clearly identify unavailable evidence and manual GitHub tasks.
+
+Deadline is tonight. Prioritize working functionality, genuine evidence and report completion over visual polish. Avoid overengineering, repeated file reading and verbose chat responses. Save progress continuously to support session resumption.
+
+Start implementation now. Do not stop at planning.

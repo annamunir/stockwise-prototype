@@ -1,0 +1,33 @@
+﻿<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{{title}} · StockWise</title><link href="/static/style.css" rel="stylesheet">
+<aside><b>StockWise</b><small>ERPNext &nbsp; / &nbsp; Stock</small><a href="/">Stock planning</a><a href="/#queue">Review queue</a><a href="/#drafts">Material requests</a><a href="/logs">Run log ↗</a></aside>
+<main><header>INVENTORY &nbsp; / &nbsp; REPLENISHMENT <span>Purchase manager &nbsp; · &nbsp; Local demo</span></header>
+<h1>{{title}}</h1>
+{% if message %}<article>{{message}}</article><a href="/">Return to planning</a>
+{% elif rows %}
+{% if request.args.rejected %}<article>Rejected. No draft created.</article>{% endif %}
+<div class="cards">{% for a,b in [('Stock items',rows|length),('Pending review',queue|length),('Draft requests',drafts|length)] %}<section>{{a}}<strong>{{b}}</strong></section>{% endfor %}</div>
+<section id="queue"><h2>Review queue</h2>{% for x in queue %}<p><a href="/review/{{x.id}}">#{{x.id}} · {{x.item}} / {{x.wh}} · {{x.days}} days · {{x.quality}}</a></p>{% else %}No pending suggestions{% endfor %}</section>
+<section id="drafts"><h2>Material requests</h2>{% for x in drafts %}<a href="/draft/{{x.parent}}">MR-{{x.parent}} · {{x.item}} &nbsp;</a>{% else %}No drafts yet{% endfor %}</section>
+<section><input id="filter" placeholder="Filter item or warehouse" oninput="document.querySelectorAll('tbody tr').forEach(t=>t.hidden=!t.innerText.toLowerCase().includes(this.value.toLowerCase()) && !t.textContent.toLowerCase().includes(this.value.toLowerCase()))"><h2>Warehouse stock</h2>
+<table><thead><tr><th>Item</th><th>Warehouse</th><th>Projected</th><th>Reorder level</th><th>Action</th></tr></thead><tbody>{% for x in rows %}<tr><td>{{x.item}} · {{x.name}}</td><td>{{x.wh}}</td><td>{{x.projected}}</td><td>{{x.level}}</td><td><a href="/item/{{x.item}}/{{x.wh}}">Item Reorder →</a></td></tr>{% endfor %}</tbody></table></section>
+{% else %}
+{% set key=r.item+'/'+r.wh %}
+<section><h2>{{r.item}} &nbsp; / &nbsp; {{r.wh}} warehouse</h2>
+{% if title=='Item Reorder' %}
+<p>{{r.name}} · Lead time {{r.lead}} days · Safety stock {{r.safety}} units</p><p>Projected stock (rule-based) <strong>{{r.projected}}</strong></p>
+<form method="post"><label>Reorder level *<input required type="number" min="1" max="10000" name="level" value="{{r.level}}"></label><label>Reorder quantity *<input required type="number" min="1" max="10000" name="batch" value="{{r.batch}}"></label><button>Save rules</button>{% if request.args.saved %} Saved{% endif %}</form></section>
+<section>Fixed suggestion · {{base}} units<p><a class="btn" href="/run/{{key}}">Check Forecast</a></p>
+<form action="/run/{{key}}" method="post"><input type="hidden" name="days" value="7"><button class="light" name="mode" value="rules">Use existing rules</button></form>
+{% elif title=='Forecast Run' %}
+<p>History · {{status}} · {{count}} usable days · minimum {{minimum}}</p>
+<form method="post" onsubmit="document.getElementById('busy').hidden=false"><label>Forecast horizon *<select name="days">{% for n in [7,14,30] %}<option value="{{n}}">{{n}} days</option>{% endfor %}</select></label><button>Run Forecast</button></form>
+<div id="busy" hidden><progress></progress> Processing… Item and warehouse verified. <a href="/item/{{key}}">Cancel and use existing rules</a></div>
+<article>Every suggestion needs approval. If the model is unavailable, the fixed rule suggests {{base}} units.</article><a href="/item/{{key}}">Use existing rules</a>
+{% elif title=='Review Suggestion' %}
+{% if r.prediction!=none %}<b>AI-generated · {{r.version}} · {{r.days}} days</b><strong>{{'%.1f'|format(r.prediction)}} units</strong>80% prediction interval · {{'%.1f'|format(r.low)}} – {{'%.1f'|format(r.high)}} units<p>Confidence score {{'%.2f'|format(r.confidence)}} · Complete daily history</p><article>Check demand changes before approval. The range cannot guarantee future usage.</article>
+{% else %}<article class="error">{{r.quality}} · Rule-based fallback. No AI estimate used.</article><a href="/item/{{key}}">Use existing rules</a> · <a href="/run/{{key}}">Retry</a>{% endif %}
+<p>Projected stock (rule-based) · {{r.projected}} units</p></section>
+<section>{% if done %}Decision recorded · {{done.decision}}{% else %}<h2>Pending review · Suggested order {{r.qty}} units</h2>
+<form method="post"><label>Edited quantity<input name="qty" type="number" min="1" max="10000" value="{{r.qty or 1}}"></label><label>Reason (optional)<input name="reason" maxlength="160" placeholder="No personal details"></label><p>{% for a in ['Accept','Edit','Reject','Regenerate'] %}<button name="action" value="{{a}}" class="{{'light' if loop.index>1}}" {% if a=='Accept' and not r.qty %}disabled{% endif %}>{{a}}</button>{% endfor %}</p>Accept uses the suggested quantity. Edit approves the changed value. Both create drafts only.</form>{% endif %}
+{% else %}<b>MR-{{r.id}} &nbsp; · &nbsp; {{r.status}}</b><strong>{{r.qty}} units</strong><p>{{r.kind}} · {{r.created}} UTC</p><p>Source · {{r.version or 'Archived'}} · {{r.decision}}</p><article>Awaiting ERPNext approval. No purchase order has been submitted.</article><a href="/">Return to planning</a>
+{% endif %}</section>{% endif %}</main></html>
