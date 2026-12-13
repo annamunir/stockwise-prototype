@@ -1,4 +1,4 @@
-﻿# StockWise • Assignment 03
+# StockWise • Assignment 03
 - [x] Extract brief and review rubric, 39 cases, A1 targets, A2 mapping
 - [x] Q1a setup, pins, repository and contribution limits
 - [x] Q1b adapter, validation, fallback and rules
@@ -18,5 +18,5 @@
 - [x] Q5b risks and A4 plan
 - [x] Q6 viva and contribution limitations
 - [x] Report, references, appendices and handoff
-- [ ] Manual only: group number, GitHub, student statements, hours, pilot, integrity review and CMS
-Final local run: 38 pytest passes, 4 browser passes, 38 of 39 rubric cases passed with TC-33 blocked for history. See Submission_Checklist.md. Resume report generation in work/report.py only before personal edits. Export in Word.
+- [x] Final team-confirmed split, technical defenses, Git evidence limits and supplementary history scan.
+- [ ] Outstanding items in Submission_Checklist.md include group number, individual Git and time evidence, seven-day pilot, integrity review and CMS submission.

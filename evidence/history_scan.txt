@@ -1,0 +1,5 @@
+Supplement to TC-33. Original test status preserved.
+git grep -IlEi across all reachable commits. Pattern: (gh[pousr]_[a-zA-Z0-9]{25,}|github_pat_[a-zA-Z0-9_]{20,}|AKIA[A-Z0-9]{16}|BEGIN .*PRIVATE KEY|sk-[a-zA-Z0-9]{25,}|(password|api_key|secret_key|access_token)[[:space:]]*=[[:space:]]*['"][^'"]{6,})
+ecc632cd87242299229d031ec362e15c92010fbe zero matching tracked text paths
+7071863b145d8b2c23ab2c4761543b43439436e1 zero matching tracked text paths
+Pattern scan only. Binary files and unknown formats may hide secrets.

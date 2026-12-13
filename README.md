@@ -1,4 +1,4 @@
-﻿# StockWise | CSE325
+# StockWise | CSE325
 Local ERPNext simulation for a trusted Windows desktop. Python 3.12 and Edge. Run PowerShell in the project root. Skip venv creation when .venv exists.
 
 ```powershell
@@ -34,4 +34,4 @@ Run evaluation before pytest because TC38/39 read both output files. Tests creat
 - app.py supplies Flask routes. templates/page.html and static/style.css are the editable design and interactive prototype. design/StockWise.mmd opens in Mermaid. The earlier static prototype URL from Assignment 2 is https://annamunir.github.io/stockwise-prototype/ .
 - evidence contains measured outputs. See Submission_Checklist.md for manual evidence limits.
 Run & $py benchmark.py for per-method timings. Open design/Prototype.html alongside evidence/ for the offline screenshot walkthrough. The Flask app is the interactive prototype.
-Repository: https://github.com/annamunir/stockwise-prototype . The existing index.html is the earlier static prototype. Train locally to create the ignored model and metadata. Reports containing student IDs are distributed separately.
+Repository: https://github.com/annamunir/stockwise-prototype . The existing index.html is the earlier static prototype. Train locally to create the ignored model and metadata. Final submission files are provided alongside the source.

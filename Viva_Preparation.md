@@ -1,4 +1,4 @@
-﻿# StockWise viva preparation
+# StockWise viva preparation
 
 ## Two-minute live demo
 1. Use the README commands and a fresh SW_DB file. Enable local. Wait for Flask to start.
@@ -18,5 +18,10 @@
 - **How real is the ERP?** Local SQLite simulates 11 entities. A server role stands in for authentication. No external provider, live ledger, mobile validation, purchase submission or seven-day uptime claim.
 - **What would change with a 120-day minimum?** Update config/settings.py, retrain, test 119/120, refresh model metadata and rerun the experiment.
 
-## Personal preparation
-Anna and Ashir should each identify a real change they personally made, show evidence, explain its test and defend a decision independently. Earlier ownership does not establish current work. Do not claim generated work as personal implementation.
+## Individual technical defense
+
+**Anna Munir (55%)** worked on the model, dataset, evaluation, documentation and coordination. Walk through generate.py, ai/model.py and evaluate.py. Use SK04 to explain how a sudden spike can outweigh average accuracy gains. Show why SK25 receives no AI estimate.
+
+**Ashir Rehan Khan (45%)** worked on backend integration, UI, testing and failure handling. Walk through app.py, templates/page.html and business/service.py. Demonstrate Edit with 47 units, then show the stale-rule regression and timeout fallback.
+
+The percentages are team-reported responsibilities. No timesheets or separate student commits are implied.
