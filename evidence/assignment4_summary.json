@@ -1,0 +1,39 @@
+{
+  "V0-R1-pass": 19,
+  "V0-R2-pass": 19,
+  "V0-R3-pass": 19,
+  "V0-common-pass": 15,
+  "V0-rare-pass": 1,
+  "V0-difficult-pass": 3,
+  "V0": {
+    "mae": 36.60357142857143,
+    "median_ms": 0.033850000000000005,
+    "max_ms": 0.0852,
+    "consistent": 30
+  },
+  "V1-R1-pass": 1,
+  "V1-R2-pass": 1,
+  "V1-R3-pass": 1,
+  "V1-common-pass": 0,
+  "V1-rare-pass": 1,
+  "V1-difficult-pass": 0,
+  "V1": {
+    "mae": 253.71526701279524,
+    "median_ms": 1.0721500000000002,
+    "max_ms": 45.1889,
+    "consistent": 30
+  },
+  "V2-R1-pass": 1,
+  "V2-R2-pass": 1,
+  "V2-R3-pass": 1,
+  "V2-common-pass": 0,
+  "V2-rare-pass": 1,
+  "V2-difficult-pass": 0,
+  "V2": {
+    "mae": 250.41005580432915,
+    "median_ms": 1.1292,
+    "max_ms": 2.0087,
+    "consistent": 30
+  },
+  "model_sha256": "fe0b62850ec12c7cd597435cd3df66e19ac24f64080820b1013fe2089646be44"
+}

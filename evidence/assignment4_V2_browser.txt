@@ -1,0 +1,172 @@
+local binding local_v2
+127.0.0.1 - - [20/Dec/2026 21:45:17] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [20/Dec/2026 21:45:18] "GET /static/style.css HTTP/1.1" 200 -
+127.0.0.1 - - [20/Dec/2026 21:45:18] "GET /favicon.ico HTTP/1.1" 404 -
+overview INVENTORY ? / ? REPLENISHMENT
+Purchase manager ? ? ? Local demo
+Stock Planning Overview
+Stock items
+25
+Pending review
+0
+Draft requests
+0
+Review queue
+No pending suggestions
+Material requests
+No drafts yet
+Warehouse stock
+Item	Warehouse	Projected	Reorder level	Action
+SK01 ? Steady supply	Main	12	36	Item Reorder ?
+SK02 ? Steady supply	North	18	54	Item Reorder ?
+SK03 ? Steady supply	Main	24	72	Item Reorder ?
+SK04 ? Steady supply	North	30	90	Item Reorder ?
+SK05 ? Steady supply	Main	36	108	Item Reord
+127.0.0.1 - - [20/Dec/2026 21:45:20] "GET /item/SK01/Main HTTP/1.1" 200 -
+127.0.0.1 - - [20/Dec/2026 21:45:20] "GET /static/style.css HTTP/1.1" 304 -
+item INVENTORY ? / ? REPLENISHMENT
+Purchase manager ? ? ? Local demo
+Item Reorder
+SK01 ? / ? Main warehouse
+
+Steady supply ? Lead time 7 days ? Safety stock 8 units
+
+Projected stock (rule-based)
+12
+
+Reorder level *
+Reorder quantity *
+Save rules
+Fixed suggestion ? 56 units
+
+Check Forecast
+
+Use existing rules
+127.0.0.1 - - [20/Dec/2026 21:45:20] "GET /run/SK01/Main HTTP/1.1" 200 -
+127.0.0.1 - - [20/Dec/2026 21:45:21] "GET /static/style.css HTTP/1.1" 304 -
+run INVENTORY ? / ? REPLENISHMENT
+Purchase manager ? ? ? Local demo
+Forecast Run
+SK01 ? / ? Main warehouse
+
+History ? Complete ? 540 usable days ? minimum 90
+
+Forecast horizon *
+7 days
+14 days
+30 days
+Run Forecast
+Every suggestion needs approval. If the model is unavailable, the fixed rule suggests 56 units.
+Use existing rules
+127.0.0.1 - - [20/Dec/2026 21:45:21] "POST /run/SK01/Main HTTP/1.1" 302 -
+127.0.0.1 - - [20/Dec/2026 21:45:21] "GET /review/1 HTTP/1.1" 200 -
+127.0.0.1 - - [20/Dec/2026 21:45:21] "GET /static/style.css HTTP/1.1" 304 -
+review INVENTORY ? / ? REPLENISHMENT
+Purchase manager ? ? ? Local demo
+Review Suggestion
+SK01 ? / ? Main warehouse
+AI-generated ? GB-A4-fe0b62850e ? 30 days
+115.4 units
+80% prediction interval ? 81.0 ? 149.7 units
+
+Confidence score 0.62 ? Complete daily history
+
+Check demand changes before approval. The range cannot guarantee future usage.
+
+Projected stock (rule-based) ? 12 units
+
+Pending review ? Suggested order 112 units
+Edited quantity
+Reason (optional)
+
+AcceptEditRejectRegenerate
+
+Accept uses the s
+127.0.0.1 - - [20/Dec/2026 21:45:22] "POST /review/1 HTTP/1.1" 302 -
+127.0.0.1 - - [20/Dec/2026 21:45:22] "GET /draft/1 HTTP/1.1" 200 -
+127.0.0.1 - - [20/Dec/2026 21:45:22] "GET /static/style.css HTTP/1.1" 304 -
+draft INVENTORY ? / ? REPLENISHMENT
+Purchase manager ? ? ? Local demo
+Material Request
+SK01 ? / ? Main warehouse
+MR-1 ? ? ? Draft
+112 units
+
+Purchase ? 2026-12-20 16:45:22 UTC
+
+Source ? GB-A4-fe0b62850e ? Accept
+
+Awaiting ERPNext approval. No purchase order has been submitted.
+Return to planning
+127.0.0.1 - - [20/Dec/2026 21:45:23] "GET /run/SK02/North HTTP/1.1" 200 -
+127.0.0.1 - - [20/Dec/2026 21:45:23] "GET /static/style.css HTTP/1.1" 304 -
+127.0.0.1 - - [20/Dec/2026 21:45:23] "POST /run/SK02/North HTTP/1.1" 302 -
+127.0.0.1 - - [20/Dec/2026 21:45:23] "GET /review/2 HTTP/1.1" 200 -
+127.0.0.1 - - [20/Dec/2026 21:45:23] "GET /static/style.css HTTP/1.1" 304 -
+127.0.0.1 - - [20/Dec/2026 21:45:23] "POST /review/2 HTTP/1.1" 302 -
+127.0.0.1 - - [20/Dec/2026 21:45:23] "GET /draft/2 HTTP/1.1" 200 -
+127.0.0.1 - - [20/Dec/2026 21:45:24] "GET /static/style.css HTTP/1.1" 304 -
+127.0.0.1 - - [20/Dec/2026 21:45:24] "GET /run/SK03/Main HTTP/1.1" 200 -
+127.0.0.1 - - [20/Dec/2026 21:45:24] "GET /static/style.css HTTP/1.1" 304 -
+127.0.0.1 - - [20/Dec/2026 21:45:24] "POST /run/SK03/Main HTTP/1.1" 302 -
+127.0.0.1 - - [20/Dec/2026 21:45:24] "GET /review/3 HTTP/1.1" 200 -
+127.0.0.1 - - [20/Dec/2026 21:45:24] "GET /static/style.css HTTP/1.1" 304 -
+127.0.0.1 - - [20/Dec/2026 21:45:25] "POST /review/3 HTTP/1.1" 302 -
+127.0.0.1 - - [20/Dec/2026 21:45:25] "GET /?rejected=1 HTTP/1.1" 200 -
+127.0.0.1 - - [20/Dec/2026 21:45:25] "GET /static/style.css HTTP/1.1" 304 -
+127.0.0.1 - - [20/Dec/2026 21:45:25] "GET /run/SK03/Main HTTP/1.1" 200 -
+127.0.0.1 - - [20/Dec/2026 21:45:25] "GET /static/style.css HTTP/1.1" 304 -
+127.0.0.1 - - [20/Dec/2026 21:45:25] "POST /run/SK03/Main HTTP/1.1" 302 -
+127.0.0.1 - - [20/Dec/2026 21:45:25] "GET /review/4 HTTP/1.1" 200 -
+127.0.0.1 - - [20/Dec/2026 21:45:26] "GET /static/style.css HTTP/1.1" 304 -
+127.0.0.1 - - [20/Dec/2026 21:45:26] "POST /review/4 HTTP/1.1" 302 -
+127.0.0.1 - - [20/Dec/2026 21:45:26] "GET /run/SK03/Main HTTP/1.1" 200 -
+127.0.0.1 - - [20/Dec/2026 21:45:26] "GET /static/style.css HTTP/1.1" 304 -
+127.0.0.1 - - [20/Dec/2026 21:45:26] "POST /run/SK03/Main HTTP/1.1" 302 -
+127.0.0.1 - - [20/Dec/2026 21:45:26] "GET /review/5 HTTP/1.1" 200 -
+127.0.0.1 - - [20/Dec/2026 21:45:26] "GET /static/style.css HTTP/1.1" 304 -
+127.0.0.1 - - [20/Dec/2026 21:45:26] "GET /run/SK25/Main HTTP/1.1" 200 -
+127.0.0.1 - - [20/Dec/2026 21:45:26] "GET /static/style.css HTTP/1.1" 304 -
+127.0.0.1 - - [20/Dec/2026 21:45:27] "POST /run/SK25/Main HTTP/1.1" 302 -
+127.0.0.1 - - [20/Dec/2026 21:45:27] "GET /review/6 HTTP/1.1" 200 -
+127.0.0.1 - - [20/Dec/2026 21:45:27] "GET /static/style.css HTTP/1.1" 304 -
+empty INVENTORY ? / ? REPLENISHMENT
+Purchase manager ? ? ? Local demo
+Review Suggestion
+SK25 ? / ? Main warehouse
+Insufficient history ? Rule-based fallback. No AI estimate used.
+Use existing rules ? Retry
+
+Projected stock (rule-based) ? 12 units
+
+Pending review ? Suggested order 56 units
+Edited quantity
+Reason (optional)
+
+AcceptEditRejectRegenerate
+
+Accept uses the suggested quantity. Edit approves the changed value. Both create drafts only.
+127.0.0.1 - - [20/Dec/2026 21:45:27] "GET /run/SK01/Main HTTP/1.1" 200 -
+127.0.0.1 - - [20/Dec/2026 21:45:27] "GET /static/style.css HTTP/1.1" 304 -
+127.0.0.1 - - [20/Dec/2026 21:45:27] "POST /run/SK01/Main HTTP/1.1" 302 -
+127.0.0.1 - - [20/Dec/2026 21:45:27] "GET /review/7 HTTP/1.1" 200 -
+127.0.0.1 - - [20/Dec/2026 21:45:27] "GET /static/style.css HTTP/1.1" 304 -
+failure INVENTORY ? / ? REPLENISHMENT
+Purchase manager ? ? ? Local demo
+Review Suggestion
+SK01 ? / ? Main warehouse
+AI unavailable ? Rule-based fallback. No AI estimate used.
+Use existing rules ? Retry
+
+Projected stock (rule-based) ? 12 units
+
+Pending review ? Suggested order 56 units
+Edited quantity
+Reason (optional)
+
+AcceptEditRejectRegenerate
+
+Accept uses the suggested quantity. Edit approves the changed value. Both create drafts only.
+127.0.0.1 - - [20/Dec/2026 21:45:28] "GET /item/SK01/Main HTTP/1.1" 200 -
+127.0.0.1 - - [20/Dec/2026 21:45:28] "GET /static/style.css HTTP/1.1" 304 -
+TC-15 TC-35 TC-36 TC-37 PASS

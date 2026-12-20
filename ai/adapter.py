@@ -6,6 +6,8 @@ from concurrent.futures import ThreadPoolExecutor, TimeoutError
 from functools import lru_cache
 from pathlib import Path
 
+import numpy as np
+
 from business.rules import valid
 from config.settings import THRESHOLD, TIMEOUT
 
@@ -39,17 +41,35 @@ def local(y, h):
     )
 
 
+def local_v2(y, h):
+    from ai.model import bounds, trend_adjusted_prediction
+
+    bundle, meta = load()
+    model, q = bundle[h]
+    p = trend_adjusted_prediction(np.asarray(y), h, model)
+    lo, hi = bounds(p, q["Boost"])
+    return dict(
+        prediction=p,
+        low=lo,
+        high=hi,
+        confidence=p / (p + hi - lo + 1),
+        version="GB-A4-" + meta["sha"][:10],
+        trained=meta["trained"],
+        metrics=meta["metrics"],
+    )
+
+
 def mock(y, h):
     return dict(prediction=50, low=40, high=60, confidence=0.65, version="mock")
 
 
 class ForecastAdapter:
     def __init__(self, provider, timeout=TIMEOUT):
-        self.fn = {"local": local, "mock": mock}.get(
+        self.fn = {"local": local, "local_v2": local_v2, "mock": mock}.get(
             provider, provider if callable(provider) else None
         )
         self.timeout = timeout
-        if provider == "local":
+        if provider in ("local", "local_v2"):
             try:
                 load()
             except Exception:

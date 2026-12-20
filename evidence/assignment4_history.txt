@@ -1,0 +1,7 @@
+TC-33 supplemental check. Tracked text only. No binary inspection. Original blocked status retained.
+Pattern from evidence/history_scan.txt. The pattern itself matches its own private key marker.
+a531526c79f6064ead6cdc3bde9fa55dbfa37582 evidence/history_scan.txt
+db1638bd20e22f375e37d6529d79ffa7d36ab0e6 evidence/history_scan.txt
+bd8c2c7ad624c526141495582c15631f2062f994 evidence/history_scan.txt
+ecc632cd87242299229d031ec362e15c92010fbe zero matching tracked text paths
+7071863b145d8b2c23ab2c4761543b43439436e1 zero matching tracked text paths

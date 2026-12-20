@@ -35,3 +35,24 @@ Run evaluation before pytest because TC38/39 read both output files. Tests creat
 - evidence contains measured outputs. See Submission_Checklist.md for manual evidence limits.
 Run & $py benchmark.py for per-method timings. Open design/Prototype.html alongside evidence/ for the offline screenshot walkthrough. The Flask app is the interactive prototype.
 Repository: https://github.com/annamunir/stockwise-prototype . The existing index.html is the earlier static prototype. Train locally to create the ignored model and metadata. Final submission files are provided alongside the source.
+
+## Assignment 4 reproduction
+
+Use a fresh checkout of a4-final with Python 3.12, pinned dependencies and Microsoft Edge. Run from the repository root in PowerShell. Use the tracked A3 data/issues.csv. The model and version metadata are local generated artifacts. Train once in the fresh checkout. The original A3 instructions above also regenerate data and overwrite historical evidence, so skip those for A4.
+
+```powershell
+python -m venv .venv
+$py = ".\.venv\Scripts\python.exe"
+& $py -m pip install -r requirements.txt
+& $py -m ai.model
+& $py assignment4_verify.py
+& $py assignment4_evaluate.py
+& $py assignment4_verify.py
+& $py assignment4_regression.py
+```
+
+The first verification checks the submitted CSV against the regenerated V1 artifact, stored cases and independent V2 arithmetic. The second checks the rerun. Evaluation replaces evidence/assignment4_cases.json, assignment4_results.csv and assignment4_summary.json. Timings vary. The submitted model SHA-256 is in the summary. Match the pinned Windows environment for binary reproducibility.
+
+The A3 implementation is at a3-final. V0 = 28-day daily mean times horizon. V1 = local. V2 = local_v2 with the bounded trend blend. Seed 425 creates 30 histories. Each version receives the same integer issues before each origin in three runs. Results time the forecasting functions directly. No service fallback or paid API is involved. The review workflow uses the fixed reorder policy when AI is unavailable. SW_PROVIDER defaults to off. For a V2 demo set $env:SW_PROVIDER = "local_v2" and run the app in a fresh database.
+
+The regression runner binds the A3 local entry point separately to V1 and V2 in temporary copies. It writes five assignment4_* text logs under evidence. TC-38/39 check A3 snapshot files. TC-33 only scans the copied source in pytest. The original matrix remains unchanged. The browser tests use installed Edge. A4_PROGRESS.md records the audit, decision, submission checklist and viva notes.

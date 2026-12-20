@@ -44,6 +44,28 @@ def estimates(y, h, model):
     }
 
 
+def trend_adjusted_prediction(y, h, model):
+    """V2: add a bounded short-term trend correction to the V1 Boost result."""
+    if (
+        h not in HORIZONS
+        or len(y) < MIN_DAYS
+        or not np.isfinite(y).all()
+        or np.any(y < 0)
+    ):
+        raise ValueError("Invalid forecast history or horizon")
+    boost = max(0.0, float(model.predict([features(y)])[0]))
+    recent_mean = float(np.mean(y[-14:]))
+    prior_mean = float(np.mean(y[-28:-14]))
+    slope = (recent_mean - prior_mean) / 14.0
+    relative_change = abs(recent_mean - prior_mean) / max(prior_mean, 1.0)
+    if relative_change < 0.02:
+        return boost
+    trend_daily = recent_mean + 0.5 * h * slope
+    trend_total = max(0.0, float(h * trend_daily))
+    weight = min(0.25, relative_change)
+    return max(0.0, float((1.0 - weight) * boost + weight * trend_total))
+
+
 def bounds(p, q):
     delta = q * np.sqrt(p + 1)
     return max(0.0, float(p - delta)), float(p + delta)

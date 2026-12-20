@@ -1,0 +1,29 @@
+local binding local
+============================= test session starts =============================
+platform win32 -- Python 3.12.0, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\annam\Desktop\StockWise\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\annam\AppData\Local\Temp\tmpmmki0h1o
+configfile: pytest.ini
+plugins: cov-7.1.0
+collecting ... collected 8 items
+
+test_assignment4.py::test_tc40_boundary_values[history0-7] TC-40 7 [20.0, 20.0, 20.0] 106.49990625053402
+PASSED
+test_assignment4.py::test_tc40_boundary_values[history1-14] TC-40 14 [20.0, 20.0, 20.0] 204.35252242234105
+PASSED
+test_assignment4.py::test_tc40_boundary_values[history2-30] TC-40 30 [20.0, 20.0, 20.0] 388.9658123234623
+PASSED
+test_assignment4.py::test_tc40_boundary_values[history3-7] TC-40 7 [0.0, 1.0, 2.0] 10.559705539332835
+PASSED
+test_assignment4.py::test_tc41_invalid_input TC-41 negative history rejected
+PASSED
+test_assignment4.py::test_tc42_malformed_output TC-42 None Malformed output
+PASSED
+test_assignment4.py::test_tc43_timeout_fallback TC-43 ('Timeout', 'Fixed', None, 56)
+PASSED
+test_assignment4.py::test_tc44_v2_trend_change TC-44 479.4230162024285 703.5327793932006
+TC-40 threshold 101 102.09889548852385 102.09889548852385
+TC-40 threshold 102 102.87843211226885 115.17086347002346
+PASSED
+
+============================= 8 passed in 10.87s ==============================

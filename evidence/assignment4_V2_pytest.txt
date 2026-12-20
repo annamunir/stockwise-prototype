@@ -1,0 +1,87 @@
+local binding local_v2
+============================= test session starts =============================
+platform win32 -- Python 3.12.0, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\annam\Desktop\StockWise\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\annam\AppData\Local\Temp\tmpmmki0h1o
+configfile: pytest.ini
+plugins: cov-7.1.0
+collecting ... collected 38 items
+
+test_suite.py::test_inputs[1] TC-01 14
+PASSED
+test_suite.py::test_inputs[2] TC-02 Missing days
+PASSED
+test_suite.py::test_inputs[3] TC-03 Expected whole units from 1 to 10000
+PASSED
+test_suite.py::test_inputs[4] TC-04 [1, 10000]
+PASSED
+test_suite.py::test_inputs[5] TC-05 Expected whole units from 1 to 10000
+PASSED
+test_suite.py::test_inputs[6] TC-06 [20, 20, 20, 20, 20, 20, 20, 20, 20, 20]
+PASSED
+test_suite.py::test_flow[7] TC-07 ('Invalid output', None, 56, True)
+PASSED
+test_suite.py::test_flow[8] TC-08 ('AI disabled', None, 56, True)
+PASSED
+test_suite.py::test_flow[9] TC-09 (50, 'mock', 0.65, True)
+PASSED
+test_suite.py::test_flow[10] TC-10 GB-
+PASSED
+test_suite.py::test_flow[11] TC-11 ('Malformed output', None, 56, True)
+PASSED
+test_suite.py::test_flow[12] TC-12 (0.65, 'AI-generated', True)
+PASSED
+test_suite.py::test_flow[13] TC-13 ('Low confidence', None, 56, True)
+PASSED
+test_suite.py::test_flow[14] TC-14 ('Timeout', None, 56, True)
+PASSED
+test_suite.py::test_flow[16] TC-16 ('SK01', 'Main', 50.0, 0.65, 'mock', True)
+PASSED
+test_suite.py::test_flow[17] {'id': 1, 'forecast_id': 1, 'status': 'AI-generated', 'duration_ms': 21.887, 'detail': '{"item": "SK01", "wh": "Main", "days": 30, "records": 540, "qty": 46, "prediction": 50, "low": 40, "high": 60, "confidence": 0.65, "version": "mock", "latency": 0.7579000002806424}', 'started': '2026-12-20 16:43:40'}
+TC-17 (1, True, True, False)
+PASSED
+test_suite.py::test_flow[18] TC-18 [('Accept', 46, 'manager-01'), ('Edit', 33, 'manager-01')]
+PASSED
+test_suite.py::test_flow[19] TC-19 True
+PASSED
+test_suite.py::test_flow[20] TC-20 ('AI unavailable', None, 56, True)
+PASSED
+test_suite.py::test_flow[21] TC-21 ('Timeout', None, 56, True)
+PASSED
+test_suite.py::test_flow[22] TC-22 ('Invalid input', None)
+PASSED
+test_suite.py::test_flow[23] TC-23 ('Invalid output', None, 56, True)
+PASSED
+test_suite.py::test_flow[24] TC-24 ('Invalid input', None)
+PASSED
+test_suite.py::test_flow[25] TC-25 ('AI unavailable', None, 56, True)
+PASSED
+test_suite.py::test_flow[29] TC-29 (0.6, 'AI-generated', True)
+PASSED
+test_suite.py::test_flow[30] TC-30 ('Insufficient history', None, 56, True)
+PASSED
+test_suite.py::test_real[26] TC-26 (10, 1, 0)
+PASSED
+test_suite.py::test_real[27] TC-27 (2, 1, 0)
+PASSED
+test_suite.py::test_real[28] TC-28 ['Insufficient history', 'AI-generated', 'AI-generated']
+PASSED
+test_suite.py::test_real[31] [44.108, 16.62, 16.352, 50.129, 65.773, 181.936, 129.869, 157.016, 159.075, 83.279, 132.393, 73.023, 41.419, 23.98, 24.737, 17.566, 16.802, 16.806, 19.484, 18.899, 16.712, 17.385, 18.409, 16.453, 17.96, 16.293, 17.322, 18.731, 16.712, 19.896, 15.641, 16.852, 16.45, 17.502, 17.545, 26.918, 24.319, 19.162, 17.139, 17.449, 24.929, 30.527, 28.579, 25.404, 40.283, 51.839, 55.631, 47.924, 129.319, 52.43, 43.707, 33.096, 50.166, 59.951, 73.177, 55.119, 69.446, 14.75, 54.963, 74.831, 76.386, 60.942, 61.18, 61.834, 47.627, 49.335, 92.443, 61.885, 60.976, 81.685, 48.347, 50.841, 87.252, 104.783, 118.726, 85.919, 72.732, 53.459, 154.672, 57.627, 59.892, 79.176, 77.735, 50.116, 66.793, 56.706, 114.455, 200.832, 64.98, 58.305, 69.705, 76.043, 108.52, 102.188, 114.6, 78.774, 65.199, 86.098, 105.531, 45.286]
+TC-31 (100, 1, 0)
+PASSED
+test_suite.py::test_real[32] TC-32 (10, 1, 0)
+PASSED
+test_suite.py::test_real[34] TC-34 [403, 403, 2]
+PASSED
+test_suite.py::test_scan 16 Python files. Git history unavailable.
+TC-33 []
+PASSED
+test_suite.py::test_evaluation TC-38 15984
+TC-39 True
+PASSED
+test_suite.py::test_extra PASSED
+test_edges.py::test_boolean_output PASSED
+test_edges.py::test_stale_rule PASSED
+test_edges.py::test_invalid_version PASSED
+
+============================= 38 passed in 47.66s =============================
